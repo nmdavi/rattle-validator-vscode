@@ -41,7 +41,7 @@ Rattle's public documentation does not define the check subcommand or the error 
 ## Manual installation
 
 ```bash
-code --install-extension rattle-validator-0.1.1.vsix
+code --install-extension rattle-validator-0.1.2.vsix
 ```
 
 ## Development
