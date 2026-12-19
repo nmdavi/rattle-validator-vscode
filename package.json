@@ -2,7 +2,7 @@
   "name": "rattle-validator",
   "displayName": "Rattle Validator",
   "description": "Validates Rattle (.rt) files in VS Code using the Rattle CLI. Unofficial extension.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "nmdavi",
   "engines": {
     "vscode": "^1.80.0"
@@ -107,7 +107,7 @@
   ],
   "icon": "images/icon.png",
   "galleryBanner": {
-    "color": "#1E2A3A",
+    "color": "#1B1F24",
     "theme": "dark"
   }
 }

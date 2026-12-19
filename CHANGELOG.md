@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- New minimalist rattlesnake head icon.
+
 ## 0.1.1
 - Added extension icon and dark gallery banner.
 - English-only README, descriptions and messages.
