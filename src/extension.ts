@@ -16,7 +16,7 @@ function validate(doc: vscode.TextDocument) {
   running.get(key)?.kill();
   let re: RegExp;
   try { re = new RegExp(cfg.get<string>('outputPattern', ''), 'm'); }
-  catch (e) { vscode.window.showErrorMessage('rattle.outputPattern inválido: ' + e); return; }
+  catch (e) { vscode.window.showErrorMessage('Invalid rattle.outputPattern: ' + e); return; }
 
   const cwd = vscode.workspace.getWorkspaceFolder(doc.uri)?.uri.fsPath ?? path.dirname(doc.fileName);
   const p = spawn(cmd, args, { cwd });
@@ -27,7 +27,7 @@ function validate(doc: vscode.TextDocument) {
   const t = setTimeout(() => p.kill(), cfg.get<number>('timeoutMs', 60000));
   p.on('error', e => {
     clearTimeout(t);
-    vscode.window.showErrorMessage(`Rattle: não foi possível executar "${cmd}" (${e.message}). Ajuste rattle.command.`);
+    vscode.window.showErrorMessage(`Rattle: could not run "${cmd}" (${e.message}). Check rattle.command.`);
   });
   p.on('close', () => {
     clearTimeout(t);
