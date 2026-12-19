@@ -1,0 +1,106 @@
+{
+  "name": "rattle-validator",
+  "displayName": "Rattle Validator",
+  "description": "Validação de arquivos Rattle (.rt) no VS Code via CLI do Rattle. Extensão não oficial.",
+  "version": "0.1.0",
+  "publisher": "nmdavi",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:rattle"
+  ],
+  "categories": [
+    "Linters"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rattle",
+        "aliases": [
+          "Rattle"
+        ],
+        "extensions": [
+          ".rt",
+          ".rattle"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rattle.validate",
+        "title": "Rattle: Validar arquivo atual"
+      }
+    ],
+    "configuration": {
+      "title": "Rattle",
+      "properties": {
+        "rattle.command": {
+          "type": "string",
+          "default": "rattle",
+          "description": "Executável do Rattle."
+        },
+        "rattle.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "check",
+            "${file}"
+          ],
+          "description": "Argumentos. ${file} = arquivo atual. ASSUMIDO: o subcomando correto não está documentado; ajuste."
+        },
+        "rattle.outputPattern": {
+          "type": "string",
+          "default": "^(?<file>[^:\\n]+):(?<line>\\d+):(?:(?<col>\\d+):)?\\s*(?<severity>error|warning|info|note)?:?\\s*(?<message>.+)$",
+          "description": "Regex (grupos nomeados file, line, col, severity, message) aplicado a cada linha de stdout/stderr."
+        },
+        "rattle.validateOn": {
+          "type": "string",
+          "enum": [
+            "save",
+            "type",
+            "manual"
+          ],
+          "default": "save"
+        },
+        "rattle.timeoutMs": {
+          "type": "number",
+          "default": 60000
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  },
+  "author": {
+    "name": "Davi",
+    "url": "https://github.com/nmdavi"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nmdavi/rattle-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/nmdavi/rattle-vscode/issues"
+  },
+  "homepage": "https://github.com/nmdavi/rattle-vscode#readme",
+  "keywords": [
+    "rattle",
+    "anthropic",
+    "linter",
+    "verification",
+    "rt"
+  ]
+}
