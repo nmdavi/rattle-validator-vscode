@@ -1,36 +1,34 @@
-# Rattle Validator para VS Code
+# Rattle Validator for VS Code
 
-**Português** | [English](README.en.md)
+An **unofficial** extension that shows errors and warnings from the [Rattle](https://github.com/anthropics/rattle) compiler inside VS Code. Rattle is Anthropic's Rust-like, verified programming language.
 
-Extensão **não oficial** que mostra no VS Code os erros e avisos do compilador [Rattle](https://github.com/anthropics/rattle), a linguagem de programação verificada da Anthropic, inspirada em Rust.
+> This project is not affiliated with or endorsed by Anthropic. Rattle is an unmaintained *research preview*. Created and maintained by **Davi ([@nmdavi](https://github.com/nmdavi))**.
 
-> Este projeto não tem relação com a Anthropic nem é endossado por ela. O Rattle é um *research preview* sem manutenção oficial. Criado e mantido por **Davi ([@nmdavi](https://github.com/nmdavi))**.
+## Features
 
-## Recursos
+- Recognizes `.rt` and `.rattle` files as the Rattle language.
+- Comments (`//`, `/* */`), bracket matching and auto-closing pairs.
+- Runs the Rattle CLI when a file is opened and saved, or while you type, and shows errors underlined in the editor and in the **Problems** panel.
+- **Rattle: Validate current file** command (`Ctrl+Shift+P`).
+- Full compiler output is available in the **Rattle** output channel.
 
-- Reconhece arquivos `.rt` e `.rattle` como linguagem Rattle.
-- Comentários (`//`, `/* */`), pares de colchetes e fechamento automático.
-- Roda o CLI do Rattle ao abrir e ao salvar o arquivo, ou enquanto você digita, e mostra os erros sublinhados no editor e no painel **Problems**.
-- Comando **Rattle: Validar arquivo atual** (`Ctrl+Shift+P`).
-- A saída completa do compilador fica no canal de saída **Rattle**.
+## Requirements
 
-## Requisitos
+The `rattle` executable must be installed and reachable. See how to build it in the [official repository](https://github.com/anthropics/rattle#building-from-source). Rattle officially supports **Linux x86-64** only. On Windows, use VS Code with **WSL** or **Remote - SSH**.
 
-O executável `rattle` precisa estar instalado e acessível. Veja como compilá-lo no [repositório oficial](https://github.com/anthropics/rattle#building-from-source). O Rattle oficialmente só suporta **Linux x86-64**. No Windows, use o VS Code com **WSL** ou **Remote - SSH**.
+## Settings
 
-## Configurações
-
-| Configuração | Padrão | Descrição |
+| Setting | Default | Description |
 |---|---|---|
-| `rattle.command` | `rattle` | Caminho do executável. |
-| `rattle.args` | `["check", "${file}"]` | Argumentos passados ao CLI. `${file}` vira o caminho do arquivo atual. |
-| `rattle.outputPattern` | regex `arquivo:linha:coluna: severidade: mensagem` | Regex com grupos nomeados `file`, `line`, `col`, `severity` e `message`, aplicado a cada linha da saída. |
-| `rattle.validateOn` | `save` | `save`, `type` ou `manual`. |
-| `rattle.timeoutMs` | `60000` | Tempo máximo de cada validação, em milissegundos. |
+| `rattle.command` | `rattle` | Path to the executable. |
+| `rattle.args` | `["check", "${file}"]` | Arguments passed to the CLI. `${file}` is replaced with the current file path. |
+| `rattle.outputPattern` | regex `file:line:column: severity: message` | Regex with named groups `file`, `line`, `col`, `severity` and `message`, applied to each output line. |
+| `rattle.validateOn` | `save` | `save`, `type` or `manual`. |
+| `rattle.timeoutMs` | `60000` | Maximum time per validation, in milliseconds. |
 
-### Importante
+### Important
 
-A documentação pública do Rattle não define o subcomando de verificação nem o formato da saída de erros. Os valores padrão de `rattle.args` e `rattle.outputPattern` são uma suposição. Se os erros não aparecerem, confira a saída no canal **Rattle** e ajuste essas duas configurações. Exemplo:
+Rattle's public documentation does not define the check subcommand or the error output format. The defaults for `rattle.args` and `rattle.outputPattern` are assumptions. If errors don't show up, check the output in the **Rattle** channel and adjust these two settings. Example:
 
 ```json
 {
@@ -40,26 +38,26 @@ A documentação pública do Rattle não define o subcomando de verificação ne
 }
 ```
 
-## Instalação manual
+## Manual installation
 
 ```bash
 code --install-extension rattle-validator-0.1.0.vsix
 ```
 
-## Desenvolvimento
+## Development
 
 ```bash
 npm install
 npm run compile
-npm run package   # gera o .vsix
+npm run package   # builds the .vsix
 ```
 
-Contribuições são bem-vindas. Abra uma [issue](https://github.com/nmdavi/rattle-vscode/issues) ou envie um pull request.
+Contributions are welcome. Open an [issue](https://github.com/nmdavi/rattle-vscode/issues) or send a pull request.
 
-## Autor
+## Author
 
 **Davi** — [github.com/nmdavi](https://github.com/nmdavi)
 
-## Licença
+## License
 
 [MIT](LICENSE) © 2026 Davi
