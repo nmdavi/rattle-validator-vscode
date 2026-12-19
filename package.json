@@ -1,7 +1,7 @@
 {
   "name": "rattle-validator",
   "displayName": "Rattle Validator",
-  "description": "Validação de arquivos Rattle (.rt) no VS Code via CLI do Rattle. Extensão não oficial.",
+  "description": "Validates Rattle (.rt) files in VS Code using the Rattle CLI. Unofficial extension.",
   "version": "0.1.0",
   "publisher": "nmdavi",
   "engines": {
@@ -31,7 +31,7 @@
     "commands": [
       {
         "command": "rattle.validate",
-        "title": "Rattle: Validar arquivo atual"
+        "title": "Rattle: Validate current file"
       }
     ],
     "configuration": {
@@ -40,7 +40,7 @@
         "rattle.command": {
           "type": "string",
           "default": "rattle",
-          "description": "Executável do Rattle."
+          "description": "Rattle executable."
         },
         "rattle.args": {
           "type": "array",
@@ -51,12 +51,12 @@
             "check",
             "${file}"
           ],
-          "description": "Argumentos. ${file} = arquivo atual. ASSUMIDO: o subcomando correto não está documentado; ajuste."
+          "description": "Arguments. ${file} = current file. ASSUMED: the correct subcommand is not documented; adjust as needed."
         },
         "rattle.outputPattern": {
           "type": "string",
           "default": "^(?<file>[^:\\n]+):(?<line>\\d+):(?:(?<col>\\d+):)?\\s*(?<severity>error|warning|info|note)?:?\\s*(?<message>.+)$",
-          "description": "Regex (grupos nomeados file, line, col, severity, message) aplicado a cada linha de stdout/stderr."
+          "description": "Regex (named groups file, line, col, severity, message) applied to each line of stdout/stderr."
         },
         "rattle.validateOn": {
           "type": "string",
@@ -65,11 +65,13 @@
             "type",
             "manual"
           ],
-          "default": "save"
+          "default": "save",
+          "description": "When to validate: on save, while typing, or manually."
         },
         "rattle.timeoutMs": {
           "type": "number",
-          "default": 60000
+          "default": 60000,
+          "description": "Maximum time per validation, in milliseconds."
         }
       }
     }

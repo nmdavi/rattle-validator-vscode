@@ -1,5 +1,7 @@
 # Rattle Validator para VS Code
 
+**Português** | [English](README.en.md)
+
 Extensão **não oficial** que mostra no VS Code os erros e avisos do compilador [Rattle](https://github.com/anthropics/rattle), a linguagem de programação verificada da Anthropic, inspirada em Rust.
 
 > Este projeto não tem relação com a Anthropic nem é endossado por ela. O Rattle é um *research preview* sem manutenção oficial. Criado e mantido por **Davi ([@nmdavi](https://github.com/nmdavi))**.
